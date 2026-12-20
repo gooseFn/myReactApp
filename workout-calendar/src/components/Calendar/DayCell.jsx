@@ -9,12 +9,24 @@ const Cell = styled.div`
     color: #ffffff;
     font-size: 14px;
     cursor: pointer;
+    position: relative;
 `;
 
-export default function DayCell({ day, isToday, onClick }) {
+const Dot = styled.span`
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: ${({ $marker }) => ($marker === 'done' ? '#22c55e' : '#2563eb')};
+`;
+
+export default function DayCell({ day, isToday, marker, onClick }) {
     return (
         <Cell $isToday={isToday} onClick={onClick}>
             {day}
+            {marker && <Dot $marker={marker} />}
         </Cell>
     );
 }

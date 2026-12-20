@@ -26,7 +26,7 @@ function toDateKey(year, month, day) {
     return `${year}-${m}-${d}`;
 }
 
-export default function CalendarGrid({ date, onDayClick }) {
+export default function CalendarGrid({ date, workouts = [], onDayClick }) {
     const year = date.getFullYear();
     const month = date.getMonth();
     const firstDayOfMonth = new Date(year, month, 1);
@@ -47,12 +47,20 @@ export default function CalendarGrid({ date, onDayClick }) {
 
             {Array.from({ length: daysInMonth }, (unused, i) => {
                 const day = i + 1;
+                const dateKey = toDateKey(year, month, day);
+                const dayWorkouts = workouts.filter((w) => w.date === dateKey);
+                let marker = null;
+                if (dayWorkouts.length > 0) {
+                    const allDone = dayWorkouts.every((w) => w.status === 'done');
+                    marker = allDone ? 'done' : 'planned';
+                }
                 return (
                     <DayCell
                         key={day}
                         day={day}
                         isToday={isCurrentMonth && day === today.getDate()}
-                        onClick={() => onDayClick(toDateKey(year, month, day))}
+                        marker={marker}
+                        onClick={() => onDayClick(dateKey)}
                     />
                 );
             })}
