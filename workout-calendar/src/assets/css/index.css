@@ -1,0 +1,17 @@
+@font-face {
+    font-family: Comfortaa;
+    font-weight: normal;
+    src: url(../fonts/Comfortaa/static/Comfortaa-Regular.ttf);
+}
+
+@font-face {
+    font-family: Comfortaa;
+    font-weight: bold;
+    src: url(../fonts/Comfortaa/static/Comfortaa-Bold.ttf);
+}
+
+body {
+  font-family: 'Comfortaa', system-ui, -apple-system, sans-serif;
+  background: #0a0a0a;
+  color: #f5f7fa;
+}
