@@ -20,7 +20,13 @@ const EmptyCell = styled.div`
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
-export default function CalendarGrid({ date }) {
+function toDateKey(year, month, day) {
+    const m = String(month + 1).padStart(2, '0');
+    const d = String(day).padStart(2, '0');
+    return `${year}-${m}-${d}`;
+}
+
+export default function CalendarGrid({ date, onDayClick }) {
     const year = date.getFullYear();
     const month = date.getMonth();
     const firstDayOfMonth = new Date(year, month, 1);
@@ -28,10 +34,10 @@ export default function CalendarGrid({ date }) {
     const offset = (firstDayOfMonth.getDay() + 6) % 7;
     const today = new Date();
     const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
-    
+
     return (
         <Grid>
-            {WEEKDAYS.map((w) =>(
+            {WEEKDAYS.map((w) => (
                 <Weekday key={w}>{w}</Weekday>
             ))}
 
@@ -39,13 +45,17 @@ export default function CalendarGrid({ date }) {
                 <EmptyCell key={`empty-${i}`} />
             ))}
 
-            {Array.from({ length: daysInMonth }, (unused, i) => (
-                <DayCell
-                    key={i + 1}
-                    day={i + 1}
-                    isToday={isCurrentMonth && i + 1 === today.getDate()}
-                />
-            ))}
+            {Array.from({ length: daysInMonth }, (unused, i) => {
+                const day = i + 1;
+                return (
+                    <DayCell
+                        key={day}
+                        day={day}
+                        isToday={isCurrentMonth && day === today.getDate()}
+                        onClick={() => onDayClick(toDateKey(year, month, day))}
+                    />
+                );
+            })}
         </Grid>
     );
 }

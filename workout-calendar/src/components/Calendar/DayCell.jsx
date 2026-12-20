@@ -11,6 +11,10 @@ const Cell = styled.div`
     cursor: pointer;
 `;
 
-export default function DayCell({ day, isToday }) {
-  return <Cell $isToday={isToday}>{day}</Cell>;
+export default function DayCell({ day, isToday, onClick }) {
+    return (
+        <Cell $isToday={isToday} onClick={onClick}>
+            {day}
+        </Cell>
+    );
 }
