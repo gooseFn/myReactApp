@@ -16,7 +16,7 @@ const Overlay = styled.div`
 
 const Window = styled.div`
     background: #1a1a1a;
-    color: #f5f7fa;
+    color: #ffffff;
     border-radius: 12px;
     padding: 24px;
     width: 100%;
@@ -32,7 +32,7 @@ const CloseButton = styled.button`
     right: 12px;
     background: transparent;
     border: none;
-    color: #9ca3af;
+    color: #aaaaaa;
     font-size: 20px;
     cursor: pointer;
     padding: 4px 8px;

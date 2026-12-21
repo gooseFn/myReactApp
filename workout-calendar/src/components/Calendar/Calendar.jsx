@@ -21,7 +21,7 @@ const Wrapper = styled.section`
 `;
 
 const ModalTitle = styled.h3`
-  margin: 0 0 12px;
+  margin-bottom: 12px;
   font-size: 18px;
 `;
 

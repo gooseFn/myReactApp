@@ -11,7 +11,6 @@ const Card = styled.div`
 `;
 
 const Text = styled.p`
-    margin: 0;
     white-space: pre-wrap;
     font-size: 14px;
 `;
